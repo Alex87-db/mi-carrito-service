@@ -59,7 +59,13 @@ app.post('/api/cards/buy', async (req, res) => {
 
   return res.json({ message: `User ${userId} bought card ${card.name}` });
 });
-
+app.get('/health', (req, res) => {
+  res.json({ 
+    status: "OK", 
+    service: "Cart Service",
+    timestamp: new Date().toISOString()
+  });
+});
 app.listen(port, () => {
   console.log(`Card Shop API running on http://localhost:${port}`);
 });
